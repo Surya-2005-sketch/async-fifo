@@ -1,0 +1,46 @@
+ASYNC FIFO PROJECT
+==================
+
+Technology:
+SystemVerilog
+
+FIFO Depth:
+16
+
+Data Width:
+8 bits
+
+Write Clock:
+100 MHz (10 ns)
+
+Read Clock:
+Asynchronous clock domain
+
+CDC Technique:
+Gray-code pointers + 2-stage synchronizers
+
+Technology Library:
+SKY130 HD
+
+Synthesis:
+Yosys
+
+Timing Analysis:
+OpenSTA
+
+Verification:
+Icarus Verilog
+
+Functional Verification:
+PASS
+Errors:
+0
+
+Worst Setup Slack:
++5.66 ns
+
+Worst Hold Slack:
++0.14 ns
+
+Timing Violations:
+None

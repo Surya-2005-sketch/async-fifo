@@ -1,0 +1,17 @@
+# Simulation outputs
+sim/*.vcd
+sim/*.vvp
+sim/*_tb
+
+# Temporary/history files
+.history_sta
+
+# GTKWave
+*.gtkw
+
+# Editor/OS files
+*.swp
+*~
+.DS_Store
+# Generated simulation check executables
+sim/*_tb_check

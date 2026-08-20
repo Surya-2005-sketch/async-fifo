@@ -1,0 +1,69 @@
+ASYNC FIFO ARCHITECTURE
+=======================
+
+                 WRITE CLOCK DOMAIN
+              +----------------------+
+wr_clk ------>|                      |
+wr_en ------->|   Write Pointer     |
+wr_data ----->|   + Gray Conversion |----+
+              |                      |    |
+              +----------------------+    |
+                                           v
+                                    +--------------+
+                                    |  2-FF CDC    |
+                                    | Synchronizer |
+                                    +--------------+
+                                           |
+                                           v
+                                    READ POINTER
+                                    INFORMATION
+
+
+              +--------------------------------+
+              |                                |
+              |          FIFO MEMORY           |
+              |          16 x 8 bits           |
+              |                                |
+              +--------------------------------+
+                    ^                    |
+                    |                    |
+              WRITE SIDE            READ SIDE
+
+
+                 READ CLOCK DOMAIN
+              +----------------------+
+rd_clk ------>|                      |
+rd_en ------->|    Read Pointer      |
+              |   + Gray Conversion  |
+              +----------------------+
+                         |
+                         v
+                  +--------------+
+                  |  2-FF CDC    |
+                  | Synchronizer |
+                  +--------------+
+                         |
+                         v
+                  WRITE POINTER
+                  INFORMATION
+
+
+STATUS LOGIC
+============
+
+Write Pointer + Synchronized Read Pointer
+                  |
+                  v
+              FULL LOGIC
+                  |
+                  v
+                full
+
+
+Read Pointer + Synchronized Write Pointer
+                  |
+                  v
+             EMPTY LOGIC
+                  |
+                  v
+                empty

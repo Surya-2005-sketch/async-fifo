@@ -1,0 +1,33 @@
+# ============================================================
+# Asynchronous FIFO - Yosys Synthesis Script
+# ============================================================
+
+# Read RTL
+read_verilog -sv rtl/async_fifo.sv
+
+# Set top module
+hierarchy -check -top async_fifo
+
+# Convert processes
+proc
+
+# Optimize design
+opt
+
+# Memory processing
+memory
+
+# Additional optimization
+opt
+
+# Flatten hierarchy
+flatten
+
+# Final optimization
+opt
+
+# Generate statistics
+stat
+
+# Write synthesized RTL netlist
+write_verilog -noattr synthesis/async_fifo_netlist.v
